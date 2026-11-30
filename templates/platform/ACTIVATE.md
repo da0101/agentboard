@@ -145,7 +145,7 @@ No backup file needed — the markers make the operation reversible via `git dif
 [3–5 bullets — source of truth, critical invariants, how the pieces connect]
 
 ## Workflow
-[Link to .platform/workflow.md + the 6-stage reminder]
+[Do NOT write workflow rules by hand. After the markers are in place, run `ab entry sync` — it inserts the kernel block (hard rules + `ab protocol` triggers) just before the end marker, identical for every provider.]
 
 ## Reference Pack (.platform/)
 [Links to STATUS, decisions, log, architecture, workflow, conventions/]
@@ -262,7 +262,8 @@ These live in `.claude/skills/` (Claude Code auto-loads them). They are additive
 | `ab-review` | Pre-PR code review across spec / quality / security / tests. |
 | `ab-debug` | Root-cause bug investigation. Hypothesis-test-narrow loop. |
 | `ab-cleanup` | Deep cleanup for a codebase, feature, path, file, or function. Scans first, batches safe changes, preserves behavior. |
-| `ab-graphify` | Build or refresh the codebase knowledge graph. Query `.platform/graphify/graph.json` during research. |
+| `ab-mobile-native` *(opt-in: `ab skill install ab-mobile-native` — install it when the project has native iOS and Android apps)* | Runs iOS and Android lanes in parallel with a hard ban on copying UI patterns between them (navigation, FAB, back buttons, sheets, controls): each OS gets a 100% native experience. |
+| `ab-graphify` *(opt-in: `ab skill install ab-graphify`)* | Build or refresh the codebase knowledge graph. Query `.platform/graphify/graph.json` during research. |
 
 Read each skill's `SKILL.md` on first use to understand its protocol. The skills enforce the same workflow this kit documents, so they compose naturally with `ab-workflow`.
 
@@ -280,7 +281,7 @@ These files are generic and ship verbatim — you don't need to rewrite them:
 - **`.platform/work/BRIEF.md`** — feature brief (read FIRST every session — narrative context for current active feature)
 - **`.platform/work/ACTIVE.md`** — active workstream registry (read every session start, after BRIEF.md)
 - **`.platform/work/TEMPLATE.md`** — skeleton for new workstreams; copy to `work/<slug>.md` when starting work
-- **`.platform/work/archive/`** — completed workstreams land here after the done ritual
+- **`.platform/work/archive/`** — legacy location; new closes merge knowledge into `domains/` and remove the stream file (`ab close --confirm`)
 - **`.platform/agents/work-tracking.md`** — the full work tracking protocol
 
 These are your starting points — read them but don't rewrite them unless the user explicitly asks.

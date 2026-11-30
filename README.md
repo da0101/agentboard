@@ -63,6 +63,26 @@ Agentboard earns its keep when context has to survive **across providers** (Clau
 
 ---
 
+## Token budget at a glance
+
+Agents should start a session with a few hundred tokens, not the whole pack:
+
+- The root entry file holds project facts plus a small **kernel** of hard rules (`ab entry sync` keeps it identical across Claude / Codex / Gemini). Long procedures live in `.platform/protocols/` and are read only when needed: `ab protocol <name>`.
+- `ab brief --start` prints a ~500-token packet: open streams, card names, top gotchas.
+- `ab recall <topic> [--layer backend|web|mobile]` pulls one slice of a knowledge card instead of the whole file.
+- `ab doctor` / `ab entry check` measure session-start tokens and warn above 2,000, fail above 3,000.
+
+## Upgrading or adopting in an existing project
+
+```bash
+ab update && ab tidy          # report what is polluting the project and what it costs
+ab tidy --apply               # safe cleanup (copies to ~/.agentboard/cold first)
+ab entry adopt --apply        # slim an old CLAUDE.md / AGENTS.md (preview without --apply)
+ab doctor                     # verify: session start under 2,000 tokens
+```
+
+See `MIGRATION_GUIDE.md` → "Upgrading to the lean layout".
+
 ## Quick start
 
 ### Single repo
@@ -438,7 +458,9 @@ The extension reads `~/.agentboard/sessions/*.json` written by provider hooks/wr
 ab start                                    # start daemon
 ab sessions                                 # list active sessions
 ab delegate "add rate limiting to the API"  # match task → role → prompt
-ab worktree new feature-auth                # create git worktree for a stream
+ab worktree new feature-auth                # on demand: create ../<repo>-feature-auth (no daemon needed)
+ab worktree status [--root DIR]             # classify every worktree: SAFE / FRESH / REVIEW / UNPUSHED / DIRTY
+ab worktree clean [--root DIR] [--apply]    # remove SAFE (merged, clean) worktrees; dry-run by default
 ab stop                                     # stop daemon
 ```
 

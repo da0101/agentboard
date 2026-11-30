@@ -150,7 +150,7 @@ This folder is a **platform brains hub** — it holds the `.platform/` context p
 
 ## Workflow
 
-[Link to .platform/workflow.md + the 6-stage reminder]
+[Do NOT write workflow rules by hand. After the markers are in place, run `ab entry sync` — it inserts the kernel block (hard rules + `ab protocol` triggers) just before the end marker, identical for every provider.]
 
 ## Reference Pack (.platform/)
 
@@ -222,7 +222,8 @@ These live in `.claude/skills/` (Claude Code auto-loads them). They are additive
 | `ab-review` | Pre-PR code review across spec / quality / security / tests. |
 | `ab-debug` | Root-cause bug investigation. Hypothesis-test-narrow loop. |
 | `ab-cleanup` | Deep cleanup for a codebase, feature, path, file, or function. Scans first, batches safe changes, preserves behavior. |
-| `ab-graphify` | Build or refresh the codebase knowledge graph. Query `.platform/graphify/graph.json` during research. |
+| `ab-mobile-native` *(opt-in: `ab skill install ab-mobile-native` — install it when the project has native iOS and Android apps)* | Runs iOS and Android lanes in parallel with a hard ban on copying UI patterns between them (navigation, FAB, back buttons, sheets, controls): each OS gets a 100% native experience. |
+| `ab-graphify` *(opt-in: `ab skill install ab-graphify`)* | Build or refresh the codebase knowledge graph. Query `.platform/graphify/graph.json` during research. |
 
 Read each skill's `SKILL.md` on first use to understand its protocol.
 

@@ -81,8 +81,30 @@ agentboard checkpoint <slug> --what "..." --next "..." [--blocker "..."] [--focu
 agentboard close <slug>              # step 1: print harvest checklist — distill
                                      # gotchas/playbook/open-questions/decisions/
                                      # learnings into .platform memory files.
-agentboard close <slug> --confirm    # step 2: archive stream, log closure, set
-                                     # status=done. Run AFTER the harvest step.
+agentboard close <slug> --confirm    # step 2: merge the stream's "## Knowledge delta" into
+                                     # domains/*.md (keyed facts), copy stream + QA files
+                                     # outside the repo, remove them. Run AFTER harvest.
+agentboard recall <topic> [--layer L]  # pull the best knowledge card, token-budgeted
+agentboard recall --list             # one line per card (the map)
+agentboard recall --check [card]    # drift: file paths cards name that no longer exist (doctor warns too)
+agentboard recall --check --fix [--apply] [--prune]  # re-point MOVED paths (incl. JS->TS renames); --prune drops path-only bullets git says were deleted
+agentboard brief --start             # session-start packet (~500 tokens): open streams, card names, top gotchas
+agentboard protocol [name]           # long procedures on demand (new-task, closure, handoff, qa, ...)
+agentboard entry check               # session-start tokens vs budget (warn 2000 / fail 3000); doctor runs it too
+agentboard entry sync [--dry-run]    # refresh the kit-controlled rules block in CLAUDE/AGENTS/GEMINI.md
+agentboard entry adopt [--apply]     # slim a pre-kernel CLAUDE/AGENTS/GEMINI.md (preview default; original backed up)
+agentboard tidy [--apply] [--worktrees]  # report/clean pollution, extra skills, budget, stale streams, drift
+agentboard repair domains [--apply]   # fill missing frontmatter on domain cards (repo_ids inferred, dates from text/git)
+agentboard domain merge <target> <src...> [--apply]  # fold narrow cards into one feature card; every line kept, every reference rewritten
+agentboard usage ingest [--all]      # load REAL tokens from Claude/Codex transcripts (subagents included)
+agentboard usage report [--by model] # measured tokens, cache-hit rate; --cost uses ~/.agentboard/pricing.tsv
+agentboard route <type> [low|medium|high]   # which model tier/model for this task (--for claude prints the alias)
+agentboard skill list|install|prune  # skills cost prompt tokens every session; extras are opt-in
+
+### Worktrees (on demand — branch in the main checkout by default)
+agentboard worktree new <slug> [--type bugfix|hotfix]   # only when asked / two sessions on one repo
+agentboard worktree status [--root DIR] [--fetch]       # SAFE / FRESH / REVIEW / UNPUSHED / DIRTY / MISSING
+agentboard worktree clean  [--root DIR] [--apply]       # removes SAFE only; dry-run unless --apply
 agentboard brief [--all]             # compact project briefing (session start):
                                      # active streams, recent gotchas, open
                                      # questions, top usage pattern.

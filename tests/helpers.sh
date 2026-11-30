@@ -3,6 +3,13 @@
 set -euo pipefail
 
 TEST_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Never let a test touch the real home: closing a stream writes to the cold
+# store, and usage ingest reads ~/.claude and ~/.codex and writes ~/.ab/usage.db.
+# Every test file gets its own throwaway HOME (tests that need a specific HOME
+# still pass `env HOME=...`). Individual tests may override AGENTBOARD_COLD_DIR.
+export HOME="$(mktemp -d)"
+export AGENTBOARD_COLD_DIR="${AGENTBOARD_COLD_DIR:-$(mktemp -d)}"
 source "$TEST_ROOT/bin/ab"
 
 fail() {
@@ -106,4 +113,16 @@ run_cli_capture() {
   RUN_STATUS="$status"
   printf -v "$__resultvar" '%s' "$captured"
   return 0
+}
+
+# Skills are split into a core set (templates/skills) and opt-in extras
+# (templates/skills-extra). Structural tests that only care that a skill exists
+# and is well-formed read this merged, throwaway view of both.
+all_skill_templates() {
+  local view d
+  view="$(mktemp -d)"
+  for d in "$TEST_ROOT"/templates/skills/*/ "$TEST_ROOT"/templates/skills-extra/*/; do
+    [[ -d "$d" ]] && ln -s "${d%/}" "$view/$(basename "$d")"
+  done
+  printf '%s' "$view"
 }

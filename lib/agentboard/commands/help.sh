@@ -112,6 +112,40 @@ COMMANDS
                              streams, recent gotchas, open questions,
                              usage pattern. Read this at session start.
                              --all             show all gotchas/questions
+  tidy [--apply]             Bring ANY project to the lean layout. Report-only by default; --apply
+                             copies archives, graphs, session dumps and orphaned QA files to the
+                             cold store and removes them, drops closed ACTIVE rows, prunes extra
+                             skills and syncs the rules kernel. Never touches open streams, domains,
+                             memory or knowledge. --worktrees also removes merged, clean worktrees.
+  route [type] [complexity]  Which model for this task? One table (.platform/routing.tsv:
+                             task type + complexity -> tier; models.tsv: tier -> model per
+                             provider). `ab route research`, `ab route debug high`,
+                             `ab route implementation --for claude` prints just the model.
+  skill list|install|prune   Skills cost ~40-80 tokens each in EVERY session prompt. `list`
+                             shows installed skills and their cost; `install <name>` adds an
+                             opt-in extra; `prune [--apply]` removes unmodified extras.
+                             (`skill add <url|path>` still installs an external skill.)
+  entry kernel|sync|check    Entry files (CLAUDE/AGENTS/GEMINI): print or refresh the
+                             kit-controlled rules block; `check` measures session-start
+                             tokens against the budget (warn 2000, fail 3000).
+  protocol [name]            Print a procedure on demand (new-task, closure, handoff,
+                             qa, ...). The entry file keeps only triggers; this holds
+                             the long procedures. No name lists them.
+  hub <register|install|check>  Route agents from a hub's sibling repos to the hub via user-level hooks —
+                             no file is added to those repos, and edits to their CLAUDE.md/AGENTS.md are blocked.
+  upgrade [--apply]          One pass to current tooling: backup, update, tidy, slim entry files, fix cards, index,
+                             hooks; prints before/after and what is left for you. Preview by default.
+  graph <build|list>         Code graphs (graphify, AST only): one per hub repo plus a merged one, built without
+                             writing into those repos. Query: graphify query "..." --graph .platform/graphify/all-repos.json
+  recall <topic...>          Pull the best-matching knowledge card (domains/*.md) for a
+                             topic, capped to a token budget. --layer backend|mobile|…
+                             narrows to matching sections; --list prints the card map;
+                             --check [card] reports file paths cards name that match no file.
+  worktree status|clean|new  Worktrees on demand. `status` classifies every linked
+                             worktree (SAFE/FRESH/REVIEW/UNPUSHED/DIRTY/MISSING);
+                             `clean --apply` removes SAFE ones (dry-run default);
+                             `new <slug>` creates ../<repo>-<slug>. --root DIR scans
+                             all repos under DIR; --fetch refreshes merge state.
   watch                      Background poller that auto-checkpoints when
                              ≥1 tracked file has changed since last poll.
                              Use during long Codex/Gemini sessions so state
@@ -173,6 +207,11 @@ COMMANDS
   add-repo <path>            Copy per-repo entry file templates to a new repo
                              Refuses to overwrite existing entry files.
   usage [subcommand]         Track token consumption across all projects (SQLite).
+                             ingest        — read REAL token counts from Claude/Codex transcripts
+                               [--all] [--since YYYY-MM-DD] [--dry-run]   (also runs on `ab close`)
+                             report        — measured usage by model/repo/day/provider/session,
+                               with cache-hit rate   [--days N] [--by X] [--cost]
+                             migrate       — fold the legacy ~/.agentboard/usage.db into the live one
                              summary       — totals by provider/model/repo/type
                              log           — record a context segment
                                --provider <name> --input <N> --output <N>

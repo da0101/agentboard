@@ -26,6 +26,7 @@ AGENTBOARD_ROOT="$(cd "$SCRIPT_PATH/.." && pwd)"
 TEMPLATES_PLATFORM="$AGENTBOARD_ROOT/templates/platform"
 TEMPLATES_ROOT="$AGENTBOARD_ROOT/templates/root"
 TEMPLATES_SKILLS="$AGENTBOARD_ROOT/templates/skills"
+TEMPLATES_SKILLS_EXTRA="$AGENTBOARD_ROOT/templates/skills-extra"   # opt-in: ab skill install <name>
 
 VERSION="1.21.0"
 
@@ -41,6 +42,12 @@ source "$AGENTBOARD_ROOT/lib/agentboard/commands/doctor.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/doctor_ci.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/repair_streams.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/repair.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/repair_domains.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/domain_merge.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/hub.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/hub_install.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/graph.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/upgrade.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/streams.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/stream_resolve.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/handoff.sh"
@@ -60,7 +67,9 @@ source "$AGENTBOARD_ROOT/lib/agentboard/commands/synthesize.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/role.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/rescan.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/close.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/close_knowledge.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/brief.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/brief_start.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/brief_patterns.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/watch.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/watch_poll.sh"
@@ -71,6 +80,8 @@ source "$AGENTBOARD_ROOT/lib/agentboard/commands/system_setup.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/update.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_log.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_ingest.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_measure.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_report.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_learn.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/usage_dashboard.sh"
@@ -78,7 +89,20 @@ source "$AGENTBOARD_ROOT/lib/agentboard/commands/help.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/validate.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/sync_skills.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/skill_add.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/skill_catalog.sh"
 source "$AGENTBOARD_ROOT/lib/agentboard/commands/control_plane.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/worktree_state.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/worktree.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/recall.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/recall_check.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/recall_fix.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/recall_index.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/recall_affected.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/protocol.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/entry.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/entry_adopt.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/route.sh"
+source "$AGENTBOARD_ROOT/lib/agentboard/commands/tidy.sh"
 
 # -----------------------------------------------------------------------------
 # Banner
@@ -184,6 +208,15 @@ main() {
     stop)       cmd_cp_stop "$@" ;;
     sessions)   cmd_sessions "$@" ;;
     worktree)   cmd_worktree "$@" ;;
+    recall)     cmd_recall "$@" ;;
+    protocol)   cmd_protocol "$@" ;;
+    entry)      cmd_entry "$@" ;;
+    route)      cmd_route "$@" ;;
+    tidy)       cmd_tidy "$@" ;;
+    domain)     cmd_domain "$@" ;;
+    hub)     cmd_hub "$@" ;;
+    graph)   cmd_graph "$@" ;;
+    upgrade) cmd_upgrade "$@" ;;
     version|-v|--version) cmd_version ;;
     help|-h|--help) cmd_help ;;
     *) die "Unknown command: $cmd. Run 'agentboard help'." ;;
