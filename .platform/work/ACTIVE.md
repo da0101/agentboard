@@ -10,7 +10,6 @@
 | provider-session-interfaces | feature | awaiting-verification | codex | 2026-06-29 |
 | code-cleanup-skill-role | feature | awaiting-verification | codex | 2026-06-13 |
 | qa-self-heal-maestro | feature | awaiting-verification | codex | 2026-06-14 |
-| replica-skills | feature | awaiting-verification | claude-code | 2026-11-28 |
 ---
 
 ## Session start protocol
