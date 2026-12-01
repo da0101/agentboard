@@ -5,7 +5,7 @@ status: active
 repo_ids: [repo-primary]
 related_domain_slugs: [templates, commands]
 created_at: 2026-06-13
-updated_at: 2026-06-13
+updated_at: 2026-12-01
 ---
 
 # agent-roles-skills
@@ -60,3 +60,8 @@ This domain defines how Agentboard ships reusable agent skills and role profiles
 - Role activation must happen before skill invocation in root-entry instructions.
 - Shipped role and skill content must stay provider-neutral unless a file is explicitly provider-specific.
 - New cleanup/refactor behavior should be implemented as a reusable skill plus an appropriate role, not as ad hoc root-entry prose alone.
+
+## Catalog
+- [replica-pack] `templates/skills-extra/replica-*` (11 skills, opt-in, MIT, from replica-skill); tools are stdlib Python, tests in `tests/vendor/replica-skill/`. (replica-skills, 2026-12-01)
+- [skill-install-pack] `ab skill install <prefix>` expands to every extra named `<prefix>-*` and never overwrites an existing skill folder (`lib/agentboard/commands/skill_catalog.sh`). (replica-skills, 2026-12-01)
+- [skill-update-scope] `ab update` rewrites only skills whose names exist in `templates/skills/`; project-specific skills with other names are never touched. (replica-skills, 2026-12-01)
