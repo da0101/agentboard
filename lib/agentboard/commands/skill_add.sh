@@ -85,6 +85,6 @@ cmd_skill() {
     list)    cmd_skill_list ;;
     install) cmd_skill_install "$@" ;;
     prune)   cmd_skill_prune "$@" ;;
-    *)       die "Usage: ab skill list | install <name...> | prune [--apply] | add <url-or-path>" ;;
+    *)       die "Usage: ab skill list | install <name|pack...> | prune [--apply] | add <url-or-path>" ;;
   esac
 }

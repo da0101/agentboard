@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# ab skill list | install <name...> | prune [--apply]
+# ab skill list | install <name|pack...> | prune [--apply]
 #
 # The kit ships a small CORE set (templates/skills/) that `ab init` installs, and
 # an opt-in EXTRAS catalog (templates/skills-extra/). Every installed skill puts
@@ -47,18 +47,36 @@ cmd_skill_list() {
   printf '\n  %d installed skill(s) ≈ %d tokens in every session prompt. Add: ab skill install <name> · Trim: ab skill prune\n' "$n" "$tot"
 }
 
+# _skill_expand <name> — a known skill name stays as is; a pack prefix ("replica")
+# expands to every extra named "<prefix>-*" (one per line). Unknown -> prints name.
+_skill_expand() {
+  local d found=0
+  if [[ -n "$(_skill_src "$1")" ]]; then printf '%s\n' "$1"; return 0; fi
+  for d in "$TEMPLATES_SKILLS_EXTRA/$1"-*/; do
+    [[ -d "$d" ]] || continue
+    printf '%s\n' "$(basename "$d")"; found=1
+  done
+  (( found )) || printf '%s\n' "$1"
+}
+
 cmd_skill_install() {
-  local name src d n=0
-  (( $# > 0 )) || die "Usage: ab skill install <name...>"
+  local arg name src d kept
+  (( $# > 0 )) || die "Usage: ab skill install <name|pack...>   (pack: e.g. replica = all replica-* skills)"
   [[ -d ./.platform ]] || die "No .platform/ found. Run 'ab init' first."
-  for name in "$@"; do
-    src="$(_skill_src "$name")"
-    [[ -n "$src" ]] || die "Unknown skill '$name'. See: ab skill list"
-    for d in ".claude/skills" ".agents/skills"; do
-      if [[ -e "./$d/$name" ]]; then continue; fi
-      mkdir -p "./$d" && cp -R "$src" "./$d/$name" && n=$((n + 1))
-    done
-    ok "$name installed (~$(_skill_cost "$src") tokens per session)"
+  for arg in "$@"; do
+    while IFS= read -r name; do
+      src="$(_skill_src "$name")"
+      [[ -n "$src" ]] || die "Unknown skill '$name'. See: ab skill list"
+      kept=0
+      for d in ".claude/skills" ".agents/skills"; do
+        # never overwrite: a folder with this name is either already installed or
+        # the project's own skill — either way it stays exactly as it is
+        if [[ -e "./$d/$name" ]]; then kept=1; continue; fi
+        mkdir -p "./$d" && cp -R "$src" "./$d/$name"
+      done
+      if (( kept )); then ok "$name already present — left untouched"
+      else ok "$name installed (~$(_skill_cost "$src") tokens per session)"; fi
+    done < <(_skill_expand "$arg")
   done
 }
 
