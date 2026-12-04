@@ -119,3 +119,4 @@ Format: `YYYY-MM-DD — <task> — <outcome> — <takeaway>`
 2026-06-29 — debug: Claude activity undercount in VS Code dashboard — fixed root cause: Claude hooks logged direct Edit/Write tools but Bash-driven file modifications had no file poller equivalent; meaningful Bash hooks now emit session-scoped FileChange rows for dirty repo files
 2026-06-29 — debug: Claude activity missing changed-line stats — fixed root cause: dashboard diff enrichment assumed every activity file lived under the session root; absolute paths in sibling worktrees now resolve their own git root before numstat and line-count enrichment
 2026-11-29 — feature: replica-skills — Imported 11 replica-skill skills (MIT) as opt-in extras; ab skill install accepts pack prefix and never overwrites existing skill folders
+2026-12-04 — feature: product-discovery — Added one opt-in skill for refining ideas, designing real customer tests, and handing evidence to the build workflow.

@@ -235,7 +235,7 @@ This is what makes work resumable after context compaction or handoff to another
 
 ## Skills
 
-`agentboard init` installs a shared skill pack (~40 skills) for all providers. The core skills include:
+`agentboard init` installs a shared core skill pack. The core skills include:
 
 - `ab-triage`
 - `ab-workflow`
@@ -248,7 +248,9 @@ This is what makes work resumable after context compaction or handoff to another
 - `ab-review`
 - `ab-debug`
 
-Additional specialist skills (agent harness, benchmarking, architecture audit, code tours, ADRs, and more) are also installed — run `agentboard role list` or open the Catalog tab in the VS Code extension to see the full set.
+Additional specialist skills are opt-in. Run `ab skill list` to browse the catalog.
+
+To validate an idea before building, run `ab skill install ab-product-discovery`, then ask your agent to validate the idea. The skill produces one discovery brief with researched alternatives, a revised pitch, and a real customer experiment with a success threshold. Bring the results back to decide whether to build, revise the idea, or stop.
 
 Install behavior is additive:
 

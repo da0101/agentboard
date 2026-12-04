@@ -214,6 +214,7 @@ These live in `.claude/skills/` (Claude Code auto-loads them). They are additive
 | `ab-workflow` | The 6-stage orchestrator. Call for any medium+ scope task. |
 | `ab-research` | When you need context before proposing. Strict budget: 1 search + 3 fetches + 5 reads. |
 | `ab-pm` | Before building any new feature. Gates user-value thinking. |
+| `ab-product-discovery` *(opt-in with `ab skill install ab-product-discovery`)* | Validate a product or feature idea, improve the pitch, and design a real customer test before building. |
 | `ab-architect` | Before writing code for medium+ features. Produces design with invariants + failure modes. |
 | `ab-test-writer` | Writes comprehensive unit tests with edge-case enumeration by feature type. |
 | `ab-security` | Security audit against OWASP checklist. Required for auth/payment/tenant-data changes. |

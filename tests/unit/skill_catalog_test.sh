@@ -24,6 +24,7 @@ test_init_installs_only_the_core_skills() {
   [[ -d "$SK_DIR/.claude/skills/ab-workflow" ]] || fail "core skill ab-workflow missing"
   [[ ! -d "$SK_DIR/.claude/skills/ab-canary" ]] || fail "extra skill ab-canary must not be installed by init"
   [[ ! -d "$SK_DIR/.agents/skills/ab-graphify" ]] || fail "extra skill ab-graphify must not be installed by init"
+  [[ ! -d "$SK_DIR/.agents/skills/ab-product-discovery" ]] || fail "product discovery must stay opt-in"
 }
 
 test_core_set_is_small() {
@@ -43,14 +44,17 @@ test_list_shows_tiers_installed_state_and_token_cost() {
 }
 
 test_install_adds_an_extra_to_both_provider_dirs_and_is_idempotent() {
-  local output
+  local output provider_dir installed
   setup_skill_fixture
-  run_cli_capture output "$SK_DIR" skill install ab-canary
+  run_cli_capture output "$SK_DIR" skill install ab-product-discovery
   assert_status "$RUN_STATUS" 0
-  assert_contains "$output" "ab-canary installed"
-  [[ -f "$SK_DIR/.claude/skills/ab-canary/SKILL.md" ]] || fail "not installed for Claude"
-  [[ -f "$SK_DIR/.agents/skills/ab-canary/SKILL.md" ]] || fail "not installed for Codex/Gemini"
-  run_cli_capture output "$SK_DIR" skill install ab-canary
+  assert_contains "$output" "ab-product-discovery installed"
+  for provider_dir in .claude .agents; do
+    installed="$SK_DIR/$provider_dir/skills/ab-product-discovery"
+    [[ -f "$installed/SKILL.md" ]] || fail "product discovery missing from $provider_dir"
+    [[ -f "$installed/LICENSE" ]] || fail "upstream notice missing from $provider_dir"
+  done
+  run_cli_capture output "$SK_DIR" skill install ab-product-discovery
   assert_status "$RUN_STATUS" 0
 }
 

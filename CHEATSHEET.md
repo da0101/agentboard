@@ -100,6 +100,7 @@ agentboard usage ingest [--all]      # load REAL tokens from Claude/Codex transc
 agentboard usage report [--by model] # measured tokens, cache-hit rate; --cost uses ~/.agentboard/pricing.tsv
 agentboard route <type> [low|medium|high]   # which model tier/model for this task (--for claude prints the alias)
 agentboard skill list|install|prune  # skills cost prompt tokens every session; extras are opt-in
+agentboard skill install ab-product-discovery  # validate an idea, refine its pitch, and plan a customer test
 
 ### Worktrees (on demand — branch in the main checkout by default)
 agentboard worktree new <slug> [--type bugfix|hotfix]   # only when asked / two sessions on one repo
